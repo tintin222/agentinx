@@ -1,17 +1,17 @@
 import { and, eq } from "drizzle-orm";
-import type { Db } from "@paperclipai/db";
+import type { Db } from "@agentinx/db";
 import {
   agentMemberships,
   agents,
   projectMemberships,
   projects,
-} from "@paperclipai/db";
+} from "@agentinx/db";
 import type {
   ResourceMembershipResourceType,
   ResourceMembershipState,
   ResourceMemberships,
   ResourceMembershipUpdateResult,
-} from "@paperclipai/shared";
+} from "@agentinx/shared";
 import { forbidden, notFound } from "../errors.js";
 import { logger } from "../middleware/logger.js";
 

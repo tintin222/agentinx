@@ -1,13 +1,13 @@
 import { Router } from "express";
 import { ZodError } from "zod";
-import type { Db } from "@paperclipai/db";
+import type { Db } from "@agentinx/db";
 import {
   workspaceFileListQuerySchema,
   workspaceFileResourceQuerySchema,
   type ResolvedWorkspaceResource,
   type WorkspaceFileContent,
   type WorkspaceFileListResponse,
-} from "@paperclipai/shared";
+} from "@agentinx/shared";
 import { HttpError, unprocessable } from "../errors.js";
 import { workspaceFileResourceService } from "../services/index.js";
 import { assertBoard, assertCompanyAccess, getActorInfo } from "./authz.js";

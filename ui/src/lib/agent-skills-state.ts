@@ -1,4 +1,4 @@
-import type { AgentSkillEntry } from "@paperclipai/shared";
+import type { AgentSkillEntry } from "@agentinx/shared";
 
 export interface AgentSkillDraftState {
   draft: string[];

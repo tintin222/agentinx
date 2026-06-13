@@ -12,7 +12,7 @@ import type {
   SecretProviderConfigHealthResponse,
   SecretProviderDescriptor,
   SecretStatus,
-} from "@paperclipai/shared";
+} from "@agentinx/shared";
 import { api } from "./client";
 
 export interface SecretUsageResponse {

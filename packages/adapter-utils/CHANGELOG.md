@@ -1,4 +1,4 @@
-# @paperclipai/adapter-utils
+# @agentinx/adapter-utils
 
 ## 0.3.1
 

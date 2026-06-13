@@ -155,7 +155,7 @@ export const agentStatusMotion: Record<string, string> = {
 // ---------------------------------------------------------------------------
 // Brand `.task-chip` status palette (PAP-75 / status-reference.html)
 //
-// Colour-named, 1px border, light + dark — values straight from paperclip.ing
+// Colour-named, 1px border, light + dark — values straight from agentinx.com
 // `brand.css`. Shared by the agents section (PAP-80) and the All Projects page
 // (PAP-91); PAP-99 brings it to issue/task status chips, adding `violet` for
 // `in_review`.

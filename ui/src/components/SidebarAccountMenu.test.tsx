@@ -115,7 +115,7 @@ describe("SidebarAccountMenu", () => {
     expect(document.body.textContent).toContain("Feedback");
 
     // Feedback link opens in a new tab pointing at the feedback URL
-    const feedbackAnchor = document.body.querySelector('a[href="https://paperclip.ing/feedback"]') as HTMLAnchorElement | null;
+    const feedbackAnchor = document.body.querySelector('a[href="https://agentinx.com/feedback"]') as HTMLAnchorElement | null;
     expect(feedbackAnchor).not.toBeNull();
     expect(feedbackAnchor?.getAttribute("target")).toBe("_blank");
 
@@ -127,7 +127,7 @@ describe("SidebarAccountMenu", () => {
     expect(docsPos).toBeLessThan(feedbackPos);
     expect(feedbackPos).toBeLessThan(themePos);
 
-    expect(document.body.textContent).toContain("Paperclip v1.2.3");
+    expect(document.body.textContent).toContain("agentinx v1.2.3");
     expect(document.body.textContent).toContain("jane@example.com");
     expect(document.body.querySelector('[data-slot="popover-content"]')?.className)
       .toContain("w-[277px]");

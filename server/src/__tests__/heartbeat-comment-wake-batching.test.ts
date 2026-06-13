@@ -11,7 +11,7 @@ import {
   heartbeatRuns,
   issueComments,
   issues,
-} from "@paperclipai/db";
+} from "@agentinx/db";
 import { runningProcesses } from "../adapters/index.js";
 import { heartbeatService } from "../services/heartbeat.ts";
 import { SUCCESSFUL_RUN_HANDOFF_REQUIRED_NOTICE_BODY } from "../services/recovery/index.ts";
@@ -152,7 +152,7 @@ describe("heartbeat comment wake batching", () => {
   let tempDb: Awaited<ReturnType<typeof startEmbeddedPostgresTestDatabase>> | null = null;
 
   beforeAll(async () => {
-    const started = await startEmbeddedPostgresTestDatabase("paperclip-heartbeat-comment-wake-");
+    const started = await startEmbeddedPostgresTestDatabase("agentinx-heartbeat-comment-wake-");
     db = createDb(started.connectionString);
     tempDb = started;
   }, 120_000);
@@ -176,7 +176,7 @@ describe("heartbeat comment wake batching", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "agentinx",
       issuePrefix,
       requireBoardApprovalForNewAgents: false,
     });
@@ -267,7 +267,7 @@ describe("heartbeat comment wake batching", () => {
       approvalId: "approval-1",
       approvalStatus: "approved",
     });
-    expect((deferred?.payload as Record<string, unknown>)._paperclipWakeContext).toMatchObject({
+    expect((deferred?.payload as Record<string, unknown>)._agentinxWakeContext).toMatchObject({
       issueId,
       taskId: issueId,
       approvalId: "approval-1",
@@ -291,7 +291,7 @@ describe("heartbeat comment wake batching", () => {
     try {
       await db.insert(companies).values({
         id: companyId,
-        name: "Paperclip",
+        name: "agentinx",
         issuePrefix,
         requireBoardApprovalForNewAgents: false,
       });
@@ -444,7 +444,7 @@ describe("heartbeat comment wake batching", () => {
           )
           .then((rows) => rows[0] ?? null);
 
-      const deferredContext = (deferredWake?.payload as Record<string, unknown> | null)?._paperclipWakeContext as
+      const deferredContext = (deferredWake?.payload as Record<string, unknown> | null)?._agentinxWakeContext as
         | Record<string, unknown>
         | undefined;
       expect(deferredContext?.wakeCommentIds).toEqual([comment2.id, comment3.id]);
@@ -464,7 +464,7 @@ describe("heartbeat comment wake batching", () => {
         return statusesByRunId.get(firstRun!.id) === "succeeded" && statusesByRunId.get(secondRunId) === "succeeded";
       }, 90_000);
 
-      expect(secondPayload.paperclip).toMatchObject({
+      expect(secondPayload.agentinx).toMatchObject({
         wake: {
           commentIds: [comment2.id, comment3.id],
           latestCommentId: comment3.id,
@@ -490,7 +490,7 @@ describe("heartbeat comment wake batching", () => {
     try {
       await db.insert(companies).values({
         id: companyId,
-        name: "Paperclip",
+        name: "agentinx",
         issuePrefix,
         requireBoardApprovalForNewAgents: false,
       });
@@ -603,7 +603,7 @@ describe("heartbeat comment wake batching", () => {
 
       await waitFor(() => gateway.getAgentPayloads().length === 2);
       const promotedPayload = gateway.getAgentPayloads()[1] ?? {};
-      expect(promotedPayload.paperclip).toMatchObject({
+      expect(promotedPayload.agentinx).toMatchObject({
         wake: {
           commentIds: [queuedComment.id],
           latestCommentId: queuedComment.id,
@@ -652,7 +652,7 @@ describe("heartbeat comment wake batching", () => {
     try {
       await db.insert(companies).values({
         id: companyId,
-        name: "Paperclip",
+        name: "agentinx",
         issuePrefix,
         requireBoardApprovalForNewAgents: false,
       });
@@ -812,7 +812,7 @@ describe("heartbeat comment wake batching", () => {
       });
 
       const secondPayload = gateway.getAgentPayloads()[1] ?? {};
-      expect(secondPayload.paperclip).toMatchObject({
+      expect(secondPayload.agentinx).toMatchObject({
         wake: {
           reason: "issue_commented",
           commentIds: [comment2.id],
@@ -845,7 +845,7 @@ describe("heartbeat comment wake batching", () => {
     try {
       await db.insert(companies).values({
         id: companyId,
-        name: "Paperclip",
+        name: "agentinx",
         issuePrefix,
         requireBoardApprovalForNewAgents: false,
       });
@@ -1012,7 +1012,7 @@ describe("heartbeat comment wake batching", () => {
       expect(issueAfterPromotion?.completedAt).not.toBeNull();
 
       const secondPayload = gateway.getAgentPayloads()[1] ?? {};
-      expect(secondPayload.paperclip).toMatchObject({
+      expect(secondPayload.agentinx).toMatchObject({
         wake: {
           reason: "issue_comment_mentioned",
           commentIds: [comment.id],
@@ -1044,7 +1044,7 @@ describe("heartbeat comment wake batching", () => {
     try {
       await db.insert(companies).values({
         id: companyId,
-        name: "Paperclip",
+        name: "agentinx",
         issuePrefix,
         requireBoardApprovalForNewAgents: false,
       });
@@ -1210,7 +1210,7 @@ describe("heartbeat comment wake batching", () => {
     try {
       await db.insert(companies).values({
         id: companyId,
-        name: "Paperclip",
+        name: "agentinx",
         issuePrefix,
         requireBoardApprovalForNewAgents: false,
       });
@@ -1389,7 +1389,7 @@ describe("heartbeat comment wake batching", () => {
       });
 
       const secondPayload = gateway.getAgentPayloads()[1] ?? {};
-      expect(secondPayload.paperclip).toMatchObject({
+      expect(secondPayload.agentinx).toMatchObject({
         wake: {
           reason: "issue_commented",
           commentIds: [selfComment.id, humanComment.id],
@@ -1421,7 +1421,7 @@ describe("heartbeat comment wake batching", () => {
     try {
       await db.insert(companies).values({
         id: companyId,
-        name: "Paperclip",
+        name: "agentinx",
         issuePrefix,
         requireBoardApprovalForNewAgents: false,
       });
@@ -1475,7 +1475,7 @@ describe("heartbeat comment wake batching", () => {
       expect(firstRun).not.toBeNull();
       await waitFor(() => gateway.getAgentPayloads().length === 1);
       const firstPayload = gateway.getAgentPayloads()[0] ?? {};
-      expect(firstPayload.paperclip).toMatchObject({
+      expect(firstPayload.agentinx).toMatchObject({
         wake: {
           reason: "issue_assigned",
           issue: {
@@ -1489,7 +1489,7 @@ describe("heartbeat comment wake batching", () => {
           commentIds: [],
         },
       });
-      expect(String(firstPayload.message ?? "")).toContain("## Paperclip Wake Payload");
+      expect(String(firstPayload.message ?? "")).toContain("## agentinx Wake Payload");
       expect(String(firstPayload.message ?? "")).toContain("Do not switch to another issue until you have handled this wake.");
       expect(String(firstPayload.message ?? "")).toContain("- checkout: already claimed by the harness for this run");
       expect(String(firstPayload.message ?? "")).toContain(
@@ -1574,7 +1574,7 @@ describe("heartbeat comment wake batching", () => {
     try {
       await db.insert(companies).values({
         id: companyId,
-        name: "Paperclip",
+        name: "agentinx",
         issuePrefix,
         requireBoardApprovalForNewAgents: false,
       });
@@ -1775,7 +1775,7 @@ describe("heartbeat comment wake batching", () => {
     try {
       await db.insert(companies).values({
         id: companyId,
-        name: "Paperclip",
+        name: "agentinx",
         issuePrefix,
         requireBoardApprovalForNewAgents: false,
       });
@@ -1922,7 +1922,7 @@ describe("heartbeat comment wake batching", () => {
     try {
       await db.insert(companies).values({
         id: companyId,
-        name: "Paperclip",
+        name: "agentinx",
         issuePrefix,
         requireBoardApprovalForNewAgents: false,
       });

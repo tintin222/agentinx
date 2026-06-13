@@ -1,6 +1,6 @@
 import { Command } from "commander";
-import type { Project } from "@paperclipai/shared";
-import { createProjectSchema, updateProjectSchema } from "@paperclipai/shared";
+import type { Project } from "@agentinx/shared";
+import { createProjectSchema, updateProjectSchema } from "@agentinx/shared";
 import {
   addCommonClientOptions,
   apiPath,

@@ -1,4 +1,4 @@
-import type { Issue } from "@paperclipai/shared";
+import type { Issue } from "@agentinx/shared";
 
 type IssuePropertiesPanelKeyIssue = Pick<
   Issue,

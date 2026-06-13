@@ -2,8 +2,8 @@ import type {
   SecretProvider,
   SecretProviderConfigDiscoveryPreviewResult,
   SecretProviderDescriptor,
-} from "@paperclipai/shared";
-import type { DeploymentMode } from "@paperclipai/shared";
+} from "@agentinx/shared";
+import type { DeploymentMode } from "@agentinx/shared";
 
 export interface StoredSecretVersionMaterial {
   [key: string]: unknown;

@@ -1,5 +1,5 @@
 import { and, asc, desc, eq, inArray, isNull, sql } from "drizzle-orm";
-import type { Db } from "@paperclipai/db";
+import type { Db } from "@agentinx/db";
 import {
   documentAnnotationAnchorSnapshots,
   documentAnnotationComments,
@@ -7,7 +7,7 @@ import {
   documents,
   issueComments,
   issueDocuments,
-} from "@paperclipai/db";
+} from "@agentinx/db";
 import {
   anchorSnapshotToSelector,
   remapDocumentAnchor,
@@ -19,7 +19,7 @@ import {
   CreateDocumentAnnotationComment,
   CreateDocumentAnnotationThread,
   UpdateDocumentAnnotationThread,
-} from "@paperclipai/shared";
+} from "@agentinx/shared";
 import { conflict, notFound, unprocessable } from "../errors.js";
 
 type ActorInput = {

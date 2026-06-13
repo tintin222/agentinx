@@ -1,5 +1,5 @@
 import { and, eq, sql } from "drizzle-orm";
-import type { Db } from "@paperclipai/db";
+import type { Db } from "@agentinx/db";
 import {
   agents,
   companyMemberships,
@@ -8,9 +8,9 @@ import {
   issues,
   principalPermissionGrants,
   projects,
-} from "@paperclipai/db";
-import type { PermissionKey, PrincipalType } from "@paperclipai/shared";
-import { LOW_TRUST_REVIEW_PRESET, type LowTrustBoundary } from "@paperclipai/shared";
+} from "@agentinx/db";
+import type { PermissionKey, PrincipalType } from "@agentinx/shared";
+import { LOW_TRUST_REVIEW_PRESET, type LowTrustBoundary } from "@agentinx/shared";
 import {
   LOW_TRUST_ISSUE_ANCESTRY_MAX_DEPTH,
   isIssueWithinLowTrustBoundary,

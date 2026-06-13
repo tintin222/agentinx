@@ -35,7 +35,7 @@ import {
   projects,
   projectWorkspaces,
   workspaceOperations,
-} from "@paperclipai/db";
+} from "@agentinx/db";
 import {
   getEmbeddedPostgresTestSupport,
   startEmbeddedPostgresTestDatabase,
@@ -71,9 +71,9 @@ vi.mock("../services/local-service-supervisor.js", async () => {
   };
 });
 
-vi.mock("@paperclipai/shared/telemetry", async () => {
-  const actual = await vi.importActual<typeof import("@paperclipai/shared/telemetry")>(
-    "@paperclipai/shared/telemetry",
+vi.mock("@agentinx/shared/telemetry", async () => {
+  const actual = await vi.importActual<typeof import("@agentinx/shared/telemetry")>(
+    "@agentinx/shared/telemetry",
   );
   return {
     ...actual,
@@ -283,7 +283,7 @@ describeEmbeddedPostgres("heartbeat orphaned process recovery", () => {
   const cleanupPids = new Set<number>();
 
   beforeAll(async () => {
-    tempDb = await startEmbeddedPostgresTestDatabase("paperclip-heartbeat-recovery-");
+    tempDb = await startEmbeddedPostgresTestDatabase("agentinx-heartbeat-recovery-");
     db = createDb(tempDb.connectionString);
   }, 20_000);
 
@@ -460,7 +460,7 @@ describeEmbeddedPostgres("heartbeat orphaned process recovery", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "agentinx",
       issuePrefix,
       requireBoardApprovalForNewAgents: false,
     });
@@ -592,7 +592,7 @@ describeEmbeddedPostgres("heartbeat orphaned process recovery", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "agentinx",
       issuePrefix,
       requireBoardApprovalForNewAgents: false,
     });
@@ -708,7 +708,7 @@ describeEmbeddedPostgres("heartbeat orphaned process recovery", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "agentinx",
       issuePrefix,
       requireBoardApprovalForNewAgents: false,
     });
@@ -874,7 +874,7 @@ describeEmbeddedPostgres("heartbeat orphaned process recovery", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "agentinx",
       issuePrefix,
       requireBoardApprovalForNewAgents: false,
     });
@@ -1348,7 +1348,7 @@ describeEmbeddedPostgres("heartbeat orphaned process recovery", () => {
     await db.insert(projects).values({
       id: projectId,
       companyId,
-      name: "Paperclip App",
+      name: "agentinx App",
       status: "in_progress",
     });
     await db.insert(projectWorkspaces).values({
@@ -1357,7 +1357,7 @@ describeEmbeddedPostgres("heartbeat orphaned process recovery", () => {
       projectId,
       name: "Primary workspace",
       sourceType: "local_path",
-      cwd: `/tmp/paperclip-missing-workspace-${randomUUID()}`,
+      cwd: `/tmp/agentinx-missing-workspace-${randomUUID()}`,
       isPrimary: true,
     });
     await db
@@ -2454,7 +2454,7 @@ describeEmbeddedPostgres("heartbeat orphaned process recovery", () => {
     const issuePrefix = `T${companyId.replace(/-/g, "").slice(0, 6).toUpperCase()}`;
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "agentinx",
       issuePrefix,
       requireBoardApprovalForNewAgents: false,
     });
@@ -2581,7 +2581,7 @@ describeEmbeddedPostgres("heartbeat orphaned process recovery", () => {
     const issuePrefix = `T${companyId.replace(/-/g, "").slice(0, 6).toUpperCase()}`;
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "agentinx",
       issuePrefix,
       requireBoardApprovalForNewAgents: false,
     });

@@ -3,7 +3,7 @@ import { Router, type Request, type Response } from "express";
 import multer from "multer";
 import { z } from "zod";
 import { and, desc, eq, inArray, notInArray } from "drizzle-orm";
-import type { Db } from "@paperclipai/db";
+import type { Db } from "@agentinx/db";
 import {
   activityLog,
   agents,
@@ -17,7 +17,7 @@ import {
   issues as issueRows,
   issueWorkProducts,
   projectWorkspaces,
-} from "@paperclipai/db";
+} from "@agentinx/db";
 import {
   addIssueCommentSchema,
   acceptIssueThreadInteractionSchema,
@@ -60,8 +60,8 @@ import {
   type IssueRelationIssueSummary,
   type SourceTrustMetadata,
   type SuccessfulRunHandoffState,
-} from "@paperclipai/shared";
-import { trackAgentTaskCompleted } from "@paperclipai/shared/telemetry";
+} from "@agentinx/shared";
+import { trackAgentTaskCompleted } from "@agentinx/shared/telemetry";
 import { getTelemetryClient } from "../telemetry.js";
 import type { StorageService } from "../storage/types.js";
 import { validate } from "../middleware/validate.js";
@@ -235,7 +235,7 @@ function resolveAttachmentResponseContentType(input: {
   return inferVideoContentTypeFromFilename(input.originalFilename) ?? storedContentType;
 }
 
-function requiresPaperclipAttachmentMetadata(input: {
+function requiresAgentinxAttachmentMetadata(input: {
   type?: unknown;
   provider?: unknown;
 }, fallback?: {
@@ -244,7 +244,7 @@ function requiresPaperclipAttachmentMetadata(input: {
 }) {
   const type = typeof input.type === "string" ? input.type : fallback?.type ?? null;
   const provider = typeof input.provider === "string" ? input.provider : fallback?.provider ?? null;
-  return type === "artifact" && provider === "paperclip";
+  return type === "artifact" && provider === "agentinx";
 }
 
 const attachmentArtifactMetadataInputSchema = z.object({
@@ -1095,10 +1095,10 @@ export function issueRoutes(
       ? run.contextSnapshot as Record<string, unknown>
       : null;
     if (!context || !readNonEmptyString(context.executionWorkspaceId)) return null;
-    const paperclipIssue = context.paperclipIssue && typeof context.paperclipIssue === "object"
-      ? context.paperclipIssue as Record<string, unknown>
+    const agentinxIssue = context.agentinxIssue && typeof context.agentinxIssue === "object"
+      ? context.agentinxIssue as Record<string, unknown>
       : null;
-    return readNonEmptyString(context.issueId) ?? readNonEmptyString(paperclipIssue?.id);
+    return readNonEmptyString(context.issueId) ?? readNonEmptyString(agentinxIssue?.id);
   }
 
   async function resolveAgentTrustForIssue(
@@ -1548,7 +1548,7 @@ export function issueRoutes(
     };
   }
 
-  async function canonicalizePaperclipArtifactMetadata(input: {
+  async function canonicalizeAgentinxArtifactMetadata(input: {
     issue: { id: string; companyId: string };
     metadata: Record<string, unknown> | null | undefined;
   }) {
@@ -3832,8 +3832,8 @@ export function issueRoutes(
     const createdByRunId = await resolveWorkProductCreatedByRunId(req, res, issue.companyId, req.body, "create");
     if (createdByRunId === undefined) return;
     createInput.createdByRunId = createdByRunId;
-    if (requiresPaperclipAttachmentMetadata(createInput)) {
-      createInput.metadata = await canonicalizePaperclipArtifactMetadata({
+    if (requiresAgentinxAttachmentMetadata(createInput)) {
+      createInput.metadata = await canonicalizeAgentinxArtifactMetadata({
         issue,
         metadata: req.body.metadata ?? null,
       });
@@ -3955,7 +3955,7 @@ export function issueRoutes(
           issueId: issue.id,
           projectId: issue.projectId ?? null,
           type: "artifact",
-          provider: "paperclip",
+          provider: "agentinx",
           externalId: req.body.sourceArtifactId,
           title: req.body.title,
           status: "approved",
@@ -4028,13 +4028,13 @@ export function issueRoutes(
     const createdByRunId = await resolveWorkProductCreatedByRunId(req, res, existing.companyId, req.body, "update");
     if (createdByRunId === undefined && Object.prototype.hasOwnProperty.call(req.body, "createdByRunId")) return;
     if (createdByRunId !== undefined) patch.createdByRunId = createdByRunId;
-    if (requiresPaperclipAttachmentMetadata(patch, existing)) {
+    if (requiresAgentinxAttachmentMetadata(patch, existing)) {
       if (patch.metadata !== undefined) {
-        patch.metadata = await canonicalizePaperclipArtifactMetadata({
+        patch.metadata = await canonicalizeAgentinxArtifactMetadata({
           issue,
           metadata: patch.metadata ?? null,
         });
-      } else if (!requiresPaperclipAttachmentMetadata(existing)) {
+      } else if (!requiresAgentinxAttachmentMetadata(existing)) {
         res.status(422).json({ error: "Attachment-backed artifact metadata is required" });
         return;
       }

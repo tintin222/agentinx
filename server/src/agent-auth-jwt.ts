@@ -32,15 +32,15 @@ function parseBooleanEnv(value: string | undefined): boolean {
 }
 
 function jwtConfig() {
-  const secret = process.env.PAPERCLIP_AGENT_JWT_SECRET?.trim() || process.env.BETTER_AUTH_SECRET?.trim();
+  const secret = process.env.AGENTINX_AGENT_JWT_SECRET?.trim() || process.env.BETTER_AUTH_SECRET?.trim();
   if (!secret) return null;
 
   return {
     secret,
-    ttlSeconds: parseNumber(process.env.PAPERCLIP_AGENT_JWT_TTL_SECONDS, 60 * 60),
-    issuer: process.env.PAPERCLIP_AGENT_JWT_ISSUER ?? "paperclip",
-    audience: process.env.PAPERCLIP_AGENT_JWT_AUDIENCE ?? "paperclip-api",
-    disableLegacyFallback: parseBooleanEnv(process.env.PAPERCLIP_AGENT_JWT_DISABLE_LEGACY_FALLBACK),
+    ttlSeconds: parseNumber(process.env.AGENTINX_AGENT_JWT_TTL_SECONDS, 60 * 60),
+    issuer: process.env.AGENTINX_AGENT_JWT_ISSUER ?? "agentinx",
+    audience: process.env.AGENTINX_AGENT_JWT_AUDIENCE ?? "agentinx-api",
+    disableLegacyFallback: parseBooleanEnv(process.env.AGENTINX_AGENT_JWT_DISABLE_LEGACY_FALLBACK),
   };
 }
 
@@ -142,8 +142,8 @@ export function verifyLocalAgentJwt(token: string): LocalAgentJwtClaims | null {
   // continue to verify — this preserves backward compatibility for any
   // outstanding tokens (TTL bounds the legacy window naturally).
   //
-  // Operators should set `PAPERCLIP_AGENT_JWT_DISABLE_LEGACY_FALLBACK=true`
-  // approximately one JWT TTL (~1h by default, see PAPERCLIP_AGENT_JWT_TTL_SECONDS)
+  // Operators should set `AGENTINX_AGENT_JWT_DISABLE_LEGACY_FALLBACK=true`
+  // approximately one JWT TTL (~1h by default, see AGENTINX_AGENT_JWT_TTL_SECONDS)
   // after deploying per-company signing. Once set, the master-secret fallback
   // is disabled and only tokens validating under the per-company derived key
   // are accepted — closing the window in which a leaked master secret could

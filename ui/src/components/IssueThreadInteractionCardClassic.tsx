@@ -9,7 +9,7 @@
  * flag graduates or dies.
  */
 import { useEffect, useMemo, useState } from "react";
-import type { Agent } from "@paperclipai/shared";
+import type { Agent } from "@agentinx/shared";
 import { AlertTriangle, CheckCircle2, ChevronRight, CircleDashed, GitBranch, ListChecks, Loader2, MessageSquareQuote, XCircle } from "lucide-react";
 import { Link } from "@/lib/router";
 import { formatAssigneeUserLabel } from "../lib/assignees";
@@ -40,7 +40,7 @@ import { PriorityIcon } from "./PriorityIcon";
 import { Textarea } from "./ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 
-const OTHER_ANSWER_ID = "__paperclip_other__";
+const OTHER_ANSWER_ID = "__agentinx_other__";
 
 interface IssueThreadInteractionCardProps {
   interaction: IssueThreadInteraction;

@@ -22,7 +22,7 @@ import type {
   WorkspaceFileListFileItem,
   WorkspaceFileListMode,
   WorkspaceFileSelector,
-} from "@paperclipai/shared";
+} from "@agentinx/shared";
 
 type BrowserSource = "current" | "other";
 

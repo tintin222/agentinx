@@ -15,12 +15,12 @@ import type {
   Approval,
   AgentConfigRevision,
   ClearAgentErrorResponse,
-} from "@paperclipai/shared";
+} from "@agentinx/shared";
 import type {
   AdapterModelProfileDefinition,
   AdapterModelProfileKey,
-} from "@paperclipai/adapter-utils";
-import { isUuidLike, normalizeAgentUrlKey } from "@paperclipai/shared";
+} from "@agentinx/adapter-utils";
+import { isUuidLike, normalizeAgentUrlKey } from "@agentinx/shared";
 import { ApiError, api } from "./client";
 
 export interface AgentKey {
@@ -236,5 +236,5 @@ export const agentsApi = {
 export interface AvailableSkill {
   name: string;
   description: string;
-  isPaperclipManaged: boolean;
+  isAgentinxManaged: boolean;
 }

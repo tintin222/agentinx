@@ -1,19 +1,19 @@
 import { describe, expect, it } from "vitest";
 
 import { createTestHarness } from "../src/testing.js";
-import type { PaperclipPluginManifestV1 } from "../src/types.js";
+import type { AgentinxPluginManifestV1 } from "../src/types.js";
 
 const manifest = {
-  id: "paperclip.test-actions",
+  id: "agentinx.test-actions",
   apiVersion: 1,
   version: "1.0.0",
   displayName: "Test Actions",
   description: "Test plugin",
-  author: "Paperclip",
+  author: "agentinx",
   categories: ["automation"],
   capabilities: [],
   entrypoints: {},
-} satisfies PaperclipPluginManifestV1;
+} satisfies AgentinxPluginManifestV1;
 
 describe("createTestHarness action context", () => {
   it("passes immutable authenticated actor context and overrides caller company scope", async () => {

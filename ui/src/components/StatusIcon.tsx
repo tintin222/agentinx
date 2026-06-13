@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { IssueBlockerAttention } from "@paperclipai/shared";
+import type { IssueBlockerAttention } from "@agentinx/shared";
 import { cn } from "../lib/utils";
 import { issueStatusIcon, issueStatusIconClassic, issueStatusIconDefault } from "../lib/status-colors";
 import { useConferenceRoomChatEnabled } from "../hooks/useConferenceRoomChatEnabled";

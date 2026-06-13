@@ -1,5 +1,5 @@
 export {
-  paperclipConfigSchema,
+  agentinxConfigSchema,
   configMetaSchema,
   llmConfigSchema,
   databaseBackupConfigSchema,
@@ -13,7 +13,7 @@ export {
   storageS3ConfigSchema,
   secretsConfigSchema,
   secretsLocalEncryptedConfigSchema,
-  type PaperclipConfig,
+  type AgentinxConfig,
   type LlmConfig,
   type DatabaseBackupConfig,
   type DatabaseConfig,

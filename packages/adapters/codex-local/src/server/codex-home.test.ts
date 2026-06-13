@@ -10,11 +10,11 @@ describe("codex managed home", () => {
   });
 
   it("treats a concurrently-created expected auth symlink as success", async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), "paperclip-codex-home-"));
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "agentinx-codex-home-"));
     const sharedCodexHome = path.join(root, "shared-codex-home");
-    const paperclipHome = path.join(root, "paperclip-home");
+    const agentinxHome = path.join(root, "agentinx-home");
     const managedCodexHome = path.join(
-      paperclipHome,
+      agentinxHome,
       "instances",
       "default",
       "companies",
@@ -40,8 +40,8 @@ describe("codex managed home", () => {
         prepareManagedCodexHome(
           {
             CODEX_HOME: sharedCodexHome,
-            PAPERCLIP_HOME: paperclipHome,
-            PAPERCLIP_INSTANCE_ID: "default",
+            AGENTINX_HOME: agentinxHome,
+            AGENTINX_INSTANCE_ID: "default",
           },
           async () => {},
           "company-1",
@@ -56,11 +56,11 @@ describe("codex managed home", () => {
   });
 
   it("still throws on EEXIST when a raced-in auth symlink points elsewhere", async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), "paperclip-codex-home-"));
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "agentinx-codex-home-"));
     const sharedCodexHome = path.join(root, "shared-codex-home");
-    const paperclipHome = path.join(root, "paperclip-home");
+    const agentinxHome = path.join(root, "agentinx-home");
     const managedCodexHome = path.join(
-      paperclipHome,
+      agentinxHome,
       "instances",
       "default",
       "companies",
@@ -88,8 +88,8 @@ describe("codex managed home", () => {
         prepareManagedCodexHome(
           {
             CODEX_HOME: sharedCodexHome,
-            PAPERCLIP_HOME: paperclipHome,
-            PAPERCLIP_INSTANCE_ID: "default",
+            AGENTINX_HOME: agentinxHome,
+            AGENTINX_INSTANCE_ID: "default",
           },
           async () => {},
           "company-1",
@@ -103,19 +103,19 @@ describe("codex managed home", () => {
     }
   });
 
-  // Regression for #5028: older Paperclip versions copied auth.json into the
+  // Regression for #5028: older agentinx versions copied auth.json into the
   // managed home instead of symlinking. After upgrading to the symlink-based
   // logic, the stale regular file at the target stayed in place and every
   // subsequent codex_local run failed with refresh_token_reused as soon as the
   // source token rotated. `ensureSymlink` now heals the upgrade path by
   // unlinking the stale copy and creating a symlink to the live source.
   it("replaces a stale regular-file auth.json with a symlink to the live source (#5028)", async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), "paperclip-codex-home-"));
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "agentinx-codex-home-"));
     try {
       const sharedCodexHome = path.join(root, "shared-codex-home");
-      const paperclipHome = path.join(root, "paperclip-home");
+      const agentinxHome = path.join(root, "agentinx-home");
       const managedCodexHome = path.join(
-        paperclipHome,
+        agentinxHome,
         "instances",
         "default",
         "companies",
@@ -129,15 +129,15 @@ describe("codex managed home", () => {
       // The live source has rotated since the stale copy was written.
       await fs.writeFile(sharedAuth, '{"token":"fresh"}', "utf8");
 
-      // Simulate a stale copy left by a previous Paperclip version.
+      // Simulate a stale copy left by a previous agentinx version.
       await fs.mkdir(managedCodexHome, { recursive: true });
       await fs.writeFile(managedAuth, '{"token":"stale-from-copy"}', "utf8");
 
       await prepareManagedCodexHome(
         {
           CODEX_HOME: sharedCodexHome,
-          PAPERCLIP_HOME: paperclipHome,
-          PAPERCLIP_INSTANCE_ID: "default",
+          AGENTINX_HOME: agentinxHome,
+          AGENTINX_INSTANCE_ID: "default",
         },
         async () => {},
         "company-1",
@@ -156,7 +156,7 @@ describe("codex managed home", () => {
   // ensureSymlink runs — so the heal branch never executes there. Call
   // ensureSymlink directly to prove the unlink-and-recreate path itself.
   it("ensureSymlink: unlinks a stale regular file and recreates the symlink", async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), "paperclip-ensure-symlink-"));
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "agentinx-ensure-symlink-"));
     try {
       const source = path.join(root, "live-source.json");
       const target = path.join(root, "stale-target.json");
@@ -174,9 +174,9 @@ describe("codex managed home", () => {
 
   // The isDirectory() guard added with the heal branch must keep an unexpected
   // directory in place rather than throwing EISDIR. We treat a directory at
-  // this path as operator-owned, not a stale Paperclip copy.
+  // this path as operator-owned, not a stale agentinx copy.
   it("ensureSymlink: leaves an unexpected directory in place instead of throwing", async () => {
-    const root = await fs.mkdtemp(path.join(os.tmpdir(), "paperclip-ensure-symlink-dir-"));
+    const root = await fs.mkdtemp(path.join(os.tmpdir(), "agentinx-ensure-symlink-dir-"));
     try {
       const source = path.join(root, "live-source.json");
       const target = path.join(root, "unexpected-dir");

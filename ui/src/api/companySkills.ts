@@ -23,7 +23,7 @@ import type {
   CompanySkillUpdateStatus,
   CompanySkillVersion,
   CompanySkillVersionCreateRequest,
-} from "@paperclipai/shared";
+} from "@agentinx/shared";
 import { api } from "./client";
 
 export interface CatalogListQuery {

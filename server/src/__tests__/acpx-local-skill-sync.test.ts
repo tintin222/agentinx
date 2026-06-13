@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   listAcpxSkills,
   syncAcpxSkills,
-} from "@paperclipai/adapter-acpx-local/server";
+} from "@agentinx/adapter-acpx-local/server";
 
 describe("acpx local skill sync", () => {
-  const paperclipKey = "paperclipai/paperclip/paperclip";
-  const createAgentKey = "paperclipai/paperclip/paperclip-create-agent";
+  const agentinxKey = "infinics-labs/agentinx/agentinx";
+  const createAgentKey = "infinics-labs/agentinx/agentinx-create-agent";
 
   it("reports ACPX Claude skills as supported runtime-mounted state", async () => {
     const snapshot = await listAcpxSkills({
@@ -15,8 +15,8 @@ describe("acpx local skill sync", () => {
       adapterType: "acpx_local",
       config: {
         agent: "claude",
-        paperclipSkillSync: {
-          desiredSkills: [paperclipKey],
+        agentinxSkillSync: {
+          desiredSkills: [agentinxKey],
         },
       },
     });
@@ -24,10 +24,10 @@ describe("acpx local skill sync", () => {
     expect(snapshot.adapterType).toBe("acpx_local");
     expect(snapshot.supported).toBe(true);
     expect(snapshot.mode).toBe("ephemeral");
-    expect(snapshot.desiredSkills).toContain(paperclipKey);
+    expect(snapshot.desiredSkills).toContain(agentinxKey);
     expect(snapshot.desiredSkills).toContain(createAgentKey);
-    expect(snapshot.entries.find((entry) => entry.key === paperclipKey)?.state).toBe("configured");
-    expect(snapshot.entries.find((entry) => entry.key === paperclipKey)?.detail).toContain("ACPX Claude session");
+    expect(snapshot.entries.find((entry) => entry.key === agentinxKey)?.state).toBe("configured");
+    expect(snapshot.entries.find((entry) => entry.key === agentinxKey)?.detail).toContain("ACPX Claude session");
     expect(snapshot.warnings).toEqual([]);
   });
 
@@ -38,18 +38,18 @@ describe("acpx local skill sync", () => {
       adapterType: "acpx_local",
       config: {
         agent: "codex",
-        paperclipSkillSync: {
-          desiredSkills: ["paperclip"],
+        agentinxSkillSync: {
+          desiredSkills: ["agentinx"],
         },
       },
-    }, ["paperclip"]);
+    }, ["agentinx"]);
 
     expect(snapshot.supported).toBe(true);
     expect(snapshot.mode).toBe("ephemeral");
-    expect(snapshot.desiredSkills).toContain(paperclipKey);
-    expect(snapshot.desiredSkills).not.toContain("paperclip");
-    expect(snapshot.entries.find((entry) => entry.key === paperclipKey)?.state).toBe("configured");
-    expect(snapshot.entries.find((entry) => entry.key === paperclipKey)?.detail).toContain("CODEX_HOME/skills/");
+    expect(snapshot.desiredSkills).toContain(agentinxKey);
+    expect(snapshot.desiredSkills).not.toContain("agentinx");
+    expect(snapshot.entries.find((entry) => entry.key === agentinxKey)?.state).toBe("configured");
+    expect(snapshot.entries.find((entry) => entry.key === agentinxKey)?.detail).toContain("CODEX_HOME/skills/");
     expect(snapshot.warnings).toEqual([]);
   });
 
@@ -60,20 +60,20 @@ describe("acpx local skill sync", () => {
       adapterType: "acpx_local",
       config: {
         agent: "custom",
-        paperclipSkillSync: {
-          desiredSkills: [paperclipKey],
+        agentinxSkillSync: {
+          desiredSkills: [agentinxKey],
         },
       },
     });
 
     expect(snapshot.supported).toBe(false);
     expect(snapshot.mode).toBe("unsupported");
-    expect(snapshot.desiredSkills).toContain(paperclipKey);
-    expect(snapshot.entries.find((entry) => entry.key === paperclipKey)?.desired).toBe(true);
-    expect(snapshot.entries.find((entry) => entry.key === paperclipKey)?.state).toBe("available");
-    expect(snapshot.entries.find((entry) => entry.key === paperclipKey)?.detail).toContain("stored in Paperclip only");
+    expect(snapshot.desiredSkills).toContain(agentinxKey);
+    expect(snapshot.entries.find((entry) => entry.key === agentinxKey)?.desired).toBe(true);
+    expect(snapshot.entries.find((entry) => entry.key === agentinxKey)?.state).toBe("available");
+    expect(snapshot.entries.find((entry) => entry.key === agentinxKey)?.detail).toContain("stored in agentinx only");
     expect(snapshot.warnings).toContain(
-      "Custom ACP commands do not expose a Paperclip skill integration contract yet; selected skills are tracked only.",
+      "Custom ACP commands do not expose a agentinx skill integration contract yet; selected skills are tracked only.",
     );
   });
 });

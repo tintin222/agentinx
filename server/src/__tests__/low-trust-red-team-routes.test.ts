@@ -26,8 +26,8 @@ import {
   issueThreadInteractions,
   issueWorkProducts,
   projects,
-} from "@paperclipai/db";
-import { ISSUE_CONTINUATION_SUMMARY_DOCUMENT_KEY, LOW_TRUST_REVIEW_PRESET } from "@paperclipai/shared";
+} from "@agentinx/db";
+import { ISSUE_CONTINUATION_SUMMARY_DOCUMENT_KEY, LOW_TRUST_REVIEW_PRESET } from "@agentinx/shared";
 import {
   getEmbeddedPostgresTestSupport,
   startEmbeddedPostgresTestDatabase,
@@ -511,7 +511,7 @@ describeEmbeddedPostgres("low-trust red-team HTTP route regression suite", () =>
   let tempDb: Awaited<ReturnType<typeof startEmbeddedPostgresTestDatabase>> | null = null;
 
   beforeAll(async () => {
-    tempDb = await startEmbeddedPostgresTestDatabase("paperclip-low-trust-red-team-routes-");
+    tempDb = await startEmbeddedPostgresTestDatabase("agentinx-low-trust-red-team-routes-");
     db = createDb(tempDb.connectionString);
   }, 20_000);
 
@@ -906,7 +906,7 @@ describeEmbeddedPostgres("low-trust red-team HTTP route regression suite", () =>
       expect(run).not.toBeNull();
       await waitFor(() => gateway.getAgentPayloads().length === 1, 30_000);
       const payload = gateway.getAgentPayloads()[0] ?? {};
-      expect(payload.paperclip).toMatchObject({
+      expect(payload.agentinx).toMatchObject({
         wake: {
           reason: "issue_commented",
           issue: {
@@ -948,7 +948,7 @@ describeEmbeddedPostgres("low-trust red-team HTTP route regression suite", () =>
           },
         },
       });
-      expect(String(payload.message ?? "")).toContain("## Paperclip Wake Payload");
+      expect(String(payload.message ?? "")).toContain("## agentinx Wake Payload");
       expectNoCanary(payload, fixture.canaries.raw);
       gateway.releaseFirstWait();
       await waitFor(async () => {

@@ -4,8 +4,8 @@ import {
   trackAgentFirstHeartbeat,
   trackAgentTaskCompleted,
   trackInstallCompleted,
-} from "@paperclipai/shared/telemetry";
-import type { TelemetryClient } from "@paperclipai/shared/telemetry";
+} from "@agentinx/shared/telemetry";
+import type { TelemetryClient } from "@agentinx/shared/telemetry";
 
 function createClient(): TelemetryClient {
   return {

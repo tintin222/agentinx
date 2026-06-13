@@ -13,7 +13,7 @@ import {
   issueRecoveryActions,
   issueRelations,
   issues,
-} from "@paperclipai/db";
+} from "@agentinx/db";
 import {
   getEmbeddedPostgresTestSupport,
   startEmbeddedPostgresTestDatabase,
@@ -43,9 +43,9 @@ vi.mock("../telemetry.ts", () => ({
   getTelemetryClient: () => ({ track: vi.fn() }),
 }));
 
-vi.mock("@paperclipai/shared/telemetry", async () => {
-  const actual = await vi.importActual<typeof import("@paperclipai/shared/telemetry")>(
-    "@paperclipai/shared/telemetry",
+vi.mock("@agentinx/shared/telemetry", async () => {
+  const actual = await vi.importActual<typeof import("@agentinx/shared/telemetry")>(
+    "@agentinx/shared/telemetry",
   );
   return {
     ...actual,
@@ -103,7 +103,7 @@ describeEmbeddedPostgres("active-run output watchdog", () => {
   let db: ReturnType<typeof createDb>;
 
   beforeAll(async () => {
-    tempDb = await startEmbeddedPostgresTestDatabase("paperclip-active-run-output-watchdog-");
+    tempDb = await startEmbeddedPostgresTestDatabase("agentinx-active-run-output-watchdog-");
     db = createDb(tempDb.connectionString);
   }, 30_000);
 

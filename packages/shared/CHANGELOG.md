@@ -1,4 +1,4 @@
-# @paperclipai/shared
+# @agentinx/shared
 
 ## 0.3.1
 

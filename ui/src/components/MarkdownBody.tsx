@@ -60,7 +60,7 @@ function MarkdownIssueLink({
     <Link
       to={`/issues/${identifier}`}
       data-mention-kind="issue"
-      className="paperclip-markdown-issue-ref"
+      className="agentinx-markdown-issue-ref"
       title={title}
       aria-label={issueLabel}
     >
@@ -239,8 +239,8 @@ function createWikiLinkNode(href: string, wikiLink: ParsedWikiLink): MarkdownAst
     title: null,
     data: {
       hProperties: {
-        "data-paperclip-wiki-link": "true",
-        "data-paperclip-wiki-target": wikiLink.target,
+        "data-agentinx-wiki-link": "true",
+        "data-agentinx-wiki-target": wikiLink.target,
       },
     },
     children: [{ type: "text", value: wikiLink.label }],
@@ -445,7 +445,7 @@ function CodeBlock({
   const wrapLabel = wrapLines ? "Unwrap lines" : "Wrap lines";
 
   return (
-    <div className="paperclip-markdown-codeblock" data-wrap-lines={wrapLines || undefined}>
+    <div className="agentinx-markdown-codeblock" data-wrap-lines={wrapLines || undefined}>
       <pre
         {...preProps}
         ref={preRef}
@@ -464,7 +464,7 @@ function CodeBlock({
         {children}
       </pre>
       <div
-        className="paperclip-markdown-codeblock-actions"
+        className="agentinx-markdown-codeblock-actions"
         style={codeBlockActionsStyle}
         data-active={copied || failed || wrapLines || undefined}
       >
@@ -473,7 +473,7 @@ function CodeBlock({
           onClick={() => setWrapLines((value) => !value)}
           aria-label={wrapLabel}
           title={wrapLabel}
-          className="paperclip-markdown-codeblock-action paperclip-markdown-codeblock-wrap"
+          className="agentinx-markdown-codeblock-action agentinx-markdown-codeblock-wrap"
           style={wrapLines
             ? {
                 ...codeBlockWrapActionStyle,
@@ -491,7 +491,7 @@ function CodeBlock({
           onClick={handleCopy}
           aria-label="Copy code"
           title={copyLabel}
-          className="paperclip-markdown-codeblock-action paperclip-markdown-codeblock-copy"
+          className="agentinx-markdown-codeblock-action agentinx-markdown-codeblock-copy"
           style={codeBlockActionStyle}
           data-copied={copied || undefined}
           data-failed={failed || undefined}
@@ -501,7 +501,7 @@ function CodeBlock({
           ) : (
             <Copy aria-hidden="true" className="h-3.5 w-3.5" />
           )}
-          <span className="paperclip-markdown-codeblock-action-label">{copyLabel}</span>
+          <span className="agentinx-markdown-codeblock-action-label">{copyLabel}</span>
         </button>
       </div>
     </div>
@@ -527,7 +527,7 @@ function MermaidDiagramBlock({ source, darkMode }: { source: string; darkMode: b
           fontFamily: "inherit",
           suppressErrorRendering: true,
         });
-        const rendered = await mermaid.render(`paperclip-mermaid-${renderId}`, source);
+        const rendered = await mermaid.render(`agentinx-mermaid-${renderId}`, source);
         if (!active) return;
         setSvg(rendered.svg);
       })
@@ -546,15 +546,15 @@ function MermaidDiagramBlock({ source, darkMode }: { source: string; darkMode: b
   }, [darkMode, renderId, source]);
 
   return (
-    <div className="paperclip-mermaid">
+    <div className="agentinx-mermaid">
       {svg ? (
         <div dangerouslySetInnerHTML={{ __html: svg }} />
       ) : (
         <>
-          <p className={cn("paperclip-mermaid-status", error && "paperclip-mermaid-status-error")}>
+          <p className={cn("agentinx-mermaid-status", error && "agentinx-mermaid-status-error")}>
             {error ? `Unable to render Mermaid diagram: ${error}` : "Rendering Mermaid diagram..."}
           </p>
-          <pre className="paperclip-mermaid-source">
+          <pre className="agentinx-mermaid-source">
             <code className="language-mermaid">{source}</code>
           </pre>
         </>
@@ -614,7 +614,7 @@ export function MarkdownBody({
       </blockquote>
     ),
     table: ({ node: _node, style: tableStyle, children: tableChildren, ...tableProps }) => (
-      <div className="paperclip-markdown-table-scroll" role="region" aria-label="Scrollable table" tabIndex={0}>
+      <div className="agentinx-markdown-table-scroll" role="region" aria-label="Scrollable table" tabIndex={0}>
         <table {...tableProps} style={tableStyle as React.CSSProperties | undefined}>
           {tableChildren}
         </table>
@@ -655,7 +655,7 @@ export function MarkdownBody({
       }
 
       const dataProps = anchorProps as Record<string, unknown>;
-      const isWikiLink = dataProps["data-paperclip-wiki-link"] === "true";
+      const isWikiLink = dataProps["data-agentinx-wiki-link"] === "true";
       if (isWikiLink && href && !/^[a-z][a-z\d+.-]*:/i.test(href) && !href.startsWith("//")) {
         return (
           <Link
@@ -695,9 +695,9 @@ export function MarkdownBody({
           <a
             href={targetHref}
             className={cn(
-              "paperclip-mention-chip",
-              `paperclip-mention-chip--${parsed.kind}`,
-              parsed.kind === "project" && "paperclip-project-mention-chip",
+              "agentinx-mention-chip",
+              `agentinx-mention-chip--${parsed.kind}`,
+              parsed.kind === "project" && "agentinx-project-mention-chip",
             )}
             data-mention-kind={parsed.kind}
             style={{ ...mergeWrapStyle(linkStyle as React.CSSProperties | undefined), ...mentionChipInlineStyle(parsed) }}
@@ -746,7 +746,7 @@ export function MarkdownBody({
   return (
     <div
       className={cn(
-        "paperclip-markdown prose prose-sm min-w-0 max-w-full break-words overflow-hidden",
+        "agentinx-markdown prose prose-sm min-w-0 max-w-full break-words overflow-hidden",
         theme === "dark" && "prose-invert",
         className,
       )}

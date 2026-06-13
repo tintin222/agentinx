@@ -1,14 +1,14 @@
 {
-  "name": "@paperclipai/db",
+  "name": "@agentinx/db",
   "version": "0.3.1",
   "license": "MIT",
-  "homepage": "https://github.com/paperclipai/paperclip",
+  "homepage": "https://github.com/infinics-labs/agentinx",
   "bugs": {
-    "url": "https://github.com/paperclipai/paperclip/issues"
+    "url": "https://github.com/infinics-labs/agentinx/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/paperclipai/paperclip",
+    "url": "https://github.com/infinics-labs/agentinx",
     "directory": "packages/db"
   },
   "type": "module",
@@ -44,7 +44,7 @@
     "seed": "tsx src/seed.ts"
   },
   "dependencies": {
-    "@paperclipai/shared": "workspace:*",
+    "@agentinx/shared": "workspace:*",
     "drizzle-orm": "^0.45.2",
     "embedded-postgres": "^18.1.0-beta.16",
     "postgres": "^3.4.9"

@@ -254,16 +254,16 @@ describe("JsonSchemaForm secret-ref rendering", () => {
               apiKey: { type: "string", format: "secret-ref" },
               sshPort: {
                 type: "number",
-                "x-paperclip-advanced": true,
-                "x-paperclip-group": "SSH access",
+                "x-agentinx-advanced": true,
+                "x-agentinx-group": "SSH access",
               },
               namePrefix: {
                 type: "string",
-                "x-paperclip-advanced": true,
+                "x-agentinx-advanced": true,
               },
             },
           }}
-          values={{ apiKey: "", sshPort: 22, namePrefix: "paperclip" }}
+          values={{ apiKey: "", sshPort: 22, namePrefix: "agentinx" }}
           onChange={() => {}}
         />,
       );
@@ -306,7 +306,7 @@ describe("JsonSchemaForm secret-ref rendering", () => {
         apiKey: { type: "string" as const, format: "secret-ref" as const },
         sshPort: {
           type: "number" as const,
-          "x-paperclip-advanced": true,
+          "x-agentinx-advanced": true,
         },
       },
     };

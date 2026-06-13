@@ -22,9 +22,9 @@ function createProgram(): Command {
 describe("project and goal commands", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
-    delete process.env.PAPERCLIP_API_KEY;
-    delete process.env.PAPERCLIP_API_URL;
-    delete process.env.PAPERCLIP_COMPANY_ID;
+    delete process.env.AGENTINX_API_KEY;
+    delete process.env.AGENTINX_API_URL;
+    delete process.env.AGENTINX_COMPANY_ID;
   });
 
   afterEach(() => {

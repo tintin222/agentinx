@@ -1,13 +1,13 @@
 import { useMemo, useState, type ReactNode } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useQueryClient } from "@tanstack/react-query";
-import type { AdapterConfigSchema, CreateConfigValues } from "@paperclipai/adapter-utils";
-import { parseAcpxStdoutLine } from "@paperclipai/adapter-acpx-local/ui";
+import type { AdapterConfigSchema, CreateConfigValues } from "@agentinx/adapter-utils";
+import { parseAcpxStdoutLine } from "@agentinx/adapter-acpx-local/ui";
 import type {
   Agent,
   AgentSkillSnapshot,
   CompanySkillListItem,
-} from "@paperclipai/shared";
+} from "@agentinx/shared";
 import { SchemaConfigFields } from "@/adapters/schema-config-fields";
 import type { TranscriptEntry } from "@/adapters";
 import { RunTranscriptView } from "@/components/transcript/RunTranscriptView";
@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { queryKeys } from "@/lib/queryKeys";
 
 type SchemaWindow = typeof window & {
-  __paperclipStorybookAdapterSchemas?: Record<string, unknown>;
+  __agentinxStorybookAdapterSchemas?: Record<string, unknown>;
 };
 
 // Mirrors packages/adapters/acpx-local/src/server/config-schema.ts. Inlined so the
@@ -52,19 +52,19 @@ const acpxLocalConfigSchema: AdapterConfigSchema = {
         { value: "deny", label: "Deny" },
         { value: "fail", label: "Fail" },
       ],
-      hint: "Fallback if the ACP agent asks for input outside an interactive session. Paperclip still auto-approves permissions by default.",
+      hint: "Fallback if the ACP agent asks for input outside an interactive session. agentinx still auto-approves permissions by default.",
     },
     {
       key: "cwd",
       label: "Working directory",
       type: "text",
-      hint: "Absolute fallback directory. Paperclip execution workspaces can override this at runtime.",
+      hint: "Absolute fallback directory. agentinx execution workspaces can override this at runtime.",
     },
     {
       key: "stateDir",
       label: "State directory",
       type: "text",
-      hint: "Optional ACPX session state directory. Defaults to Paperclip-managed company/agent scoped storage.",
+      hint: "Optional ACPX session state directory. Defaults to Agentinx-managed company/agent scoped storage.",
     },
     {
       key: "fastMode",
@@ -94,8 +94,8 @@ const acpxLocalConfigSchema: AdapterConfigSchema = {
 function installAcpxSchemaMock(): void {
   if (typeof window === "undefined") return;
   const win = window as SchemaWindow;
-  win.__paperclipStorybookAdapterSchemas = {
-    ...(win.__paperclipStorybookAdapterSchemas ?? {}),
+  win.__agentinxStorybookAdapterSchemas = {
+    ...(win.__agentinxStorybookAdapterSchemas ?? {}),
     acpx_local: acpxLocalConfigSchema,
   };
 }
@@ -443,15 +443,15 @@ const defaultStoreSkillFields = {
 
 const acpxSkillsCompanyLibrary: CompanySkillListItem[] = [
   {
-    id: "skill-paperclip",
+    id: "skill-agentinx",
     companyId: SKILLS_COMPANY_ID,
-    key: "paperclip",
-    slug: "paperclip",
-    name: "Paperclip",
+    key: "agentinx",
+    slug: "agentinx",
+    name: "agentinx",
     description:
-      "Coordination skill: heartbeats, checkout, comments, and routine API patterns for Paperclip agents.",
+      "Coordination skill: heartbeats, checkout, comments, and routine API patterns for agentinx agents.",
     sourceType: "local_path",
-    sourceLocator: "skills/paperclip",
+    sourceLocator: "skills/agentinx",
     sourceRef: null,
     trustLevel: "scripts_executables",
     compatibility: "compatible",
@@ -461,10 +461,10 @@ const acpxSkillsCompanyLibrary: CompanySkillListItem[] = [
     updatedAt: new Date("2026-04-22T15:30:00.000Z"),
     attachedAgentCount: 4,
     editable: false,
-    editableReason: "Required by Paperclip",
-    sourceLabel: "Paperclip",
-    sourceBadge: "paperclip",
-    sourcePath: "skills/paperclip",
+    editableReason: "Required by agentinx",
+    sourceLabel: "agentinx",
+    sourceBadge: "agentinx",
+    sourcePath: "skills/agentinx",
     catalogKind: null,
     originHash: null,
     packageName: null,
@@ -477,7 +477,7 @@ const acpxSkillsCompanyLibrary: CompanySkillListItem[] = [
     slug: "design-guide",
     name: "Design guide",
     description:
-      "Paperclip UI design system reference: tokens, typography, status colors, and reusable component patterns.",
+      "agentinx UI design system reference: tokens, typography, status colors, and reusable component patterns.",
     sourceType: "local_path",
     sourceLocator: "skills/design-guide",
     sourceRef: null,
@@ -553,7 +553,7 @@ function buildAcpxAgent({
       agent: acpAgent,
       mode: "persistent",
       permissionMode: "approve-all",
-      paperclipSkillSync: {
+      agentinxSkillSync: {
         desiredSkills,
       },
     },
@@ -575,21 +575,21 @@ function buildAcpxClaudeSnapshot(): AgentSkillSnapshot {
     adapterType: "acpx_local",
     supported: true,
     mode: "ephemeral",
-    desiredSkills: ["paperclip", "design-guide"],
+    desiredSkills: ["agentinx", "design-guide"],
     warnings: [],
     entries: [
       {
-        key: "paperclip",
-        runtimeName: "paperclip",
+        key: "agentinx",
+        runtimeName: "agentinx",
         desired: true,
         managed: true,
         required: true,
-        requiredReason: "Paperclip coordination skill is mandatory for control-plane agents.",
+        requiredReason: "agentinx coordination skill is mandatory for control-plane agents.",
         state: "configured",
         origin: "paperclip_required",
-        originLabel: "Required by Paperclip",
+        originLabel: "Required by agentinx",
         readOnly: false,
-        sourcePath: "skills/paperclip",
+        sourcePath: "skills/agentinx",
         targetPath: null,
         detail: "Will be mounted into the next ACPX Claude session.",
       },
@@ -601,7 +601,7 @@ function buildAcpxClaudeSnapshot(): AgentSkillSnapshot {
         required: false,
         state: "configured",
         origin: "company_managed",
-        originLabel: "Managed by Paperclip",
+        originLabel: "Managed by agentinx",
         readOnly: false,
         sourcePath: "skills/design-guide",
         targetPath: null,
@@ -615,7 +615,7 @@ function buildAcpxClaudeSnapshot(): AgentSkillSnapshot {
         required: false,
         state: "available",
         origin: "company_managed",
-        originLabel: "Managed by Paperclip",
+        originLabel: "Managed by agentinx",
         readOnly: false,
         sourcePath: "skills/mobile-app-qa",
         targetPath: null,
@@ -630,21 +630,21 @@ function buildAcpxCodexSnapshot(): AgentSkillSnapshot {
     adapterType: "acpx_local",
     supported: true,
     mode: "ephemeral",
-    desiredSkills: ["paperclip"],
+    desiredSkills: ["agentinx"],
     warnings: [],
     entries: [
       {
-        key: "paperclip",
-        runtimeName: "paperclip",
+        key: "agentinx",
+        runtimeName: "agentinx",
         desired: true,
         managed: true,
         required: true,
-        requiredReason: "Paperclip coordination skill is mandatory for control-plane agents.",
+        requiredReason: "agentinx coordination skill is mandatory for control-plane agents.",
         state: "configured",
         origin: "paperclip_required",
-        originLabel: "Required by Paperclip",
+        originLabel: "Required by agentinx",
         readOnly: false,
-        sourcePath: "skills/paperclip",
+        sourcePath: "skills/agentinx",
         targetPath: null,
         detail: "Will be linked into the effective CODEX_HOME/skills/ directory for the next ACPX Codex session.",
       },
@@ -656,7 +656,7 @@ function buildAcpxCodexSnapshot(): AgentSkillSnapshot {
         required: false,
         state: "available",
         origin: "company_managed",
-        originLabel: "Managed by Paperclip",
+        originLabel: "Managed by agentinx",
         readOnly: false,
         sourcePath: "skills/design-guide",
         targetPath: null,
@@ -670,7 +670,7 @@ function buildAcpxCodexSnapshot(): AgentSkillSnapshot {
         required: false,
         state: "available",
         origin: "company_managed",
-        originLabel: "Managed by Paperclip",
+        originLabel: "Managed by agentinx",
         readOnly: false,
         sourcePath: "skills/mobile-app-qa",
         targetPath: null,
@@ -687,21 +687,21 @@ function buildAcpxCustomSnapshot(): AgentSkillSnapshot {
     mode: "unsupported",
     desiredSkills: ["design-guide"],
     warnings: [
-      "Custom ACP commands do not expose a Paperclip skill integration contract yet; selected skills are tracked only.",
+      "Custom ACP commands do not expose a agentinx skill integration contract yet; selected skills are tracked only.",
     ],
     entries: [
       {
-        key: "paperclip",
-        runtimeName: "paperclip",
+        key: "agentinx",
+        runtimeName: "agentinx",
         desired: false,
         managed: true,
         required: true,
-        requiredReason: "Paperclip coordination skill is mandatory for control-plane agents.",
+        requiredReason: "agentinx coordination skill is mandatory for control-plane agents.",
         state: "available",
         origin: "paperclip_required",
-        originLabel: "Required by Paperclip",
+        originLabel: "Required by agentinx",
         readOnly: false,
-        sourcePath: "skills/paperclip",
+        sourcePath: "skills/agentinx",
         targetPath: null,
         detail: null,
       },
@@ -713,12 +713,12 @@ function buildAcpxCustomSnapshot(): AgentSkillSnapshot {
         required: false,
         state: "configured",
         origin: "company_managed",
-        originLabel: "Managed by Paperclip",
+        originLabel: "Managed by agentinx",
         readOnly: false,
         sourcePath: "skills/design-guide",
         targetPath: null,
         detail:
-          "Desired state is stored in Paperclip only; custom ACP commands need an explicit skill integration contract before runtime sync is available.",
+          "Desired state is stored in agentinx only; custom ACP commands need an explicit skill integration contract before runtime sync is available.",
       },
       {
         key: "mobile-app-qa",
@@ -728,7 +728,7 @@ function buildAcpxCustomSnapshot(): AgentSkillSnapshot {
         required: false,
         state: "available",
         origin: "company_managed",
-        originLabel: "Managed by Paperclip",
+        originLabel: "Managed by agentinx",
         readOnly: false,
         sourcePath: "skills/mobile-app-qa",
         targetPath: null,
@@ -786,12 +786,12 @@ function AcpxClaudeSkillsStory() {
   const agent = buildAcpxAgent({
     agentId: "agent-acpx-claude",
     acpAgent: "claude",
-    desiredSkills: ["paperclip", "design-guide"],
+    desiredSkills: ["agentinx", "design-guide"],
   });
   return (
     <StoryFrame
       title="ACPX Claude — Skills tab"
-      subtitle="Runtime-synced state. Selected skills are mounted into the next ACPX Claude session via the Paperclip skills directory."
+      subtitle="Runtime-synced state. Selected skills are mounted into the next ACPX Claude session via the agentinx skills directory."
     >
       <AcpxSkillsState agent={agent} snapshot={buildAcpxClaudeSnapshot()} library={acpxSkillsCompanyLibrary} />
     </StoryFrame>
@@ -802,7 +802,7 @@ function AcpxCodexSkillsStory() {
   const agent = buildAcpxAgent({
     agentId: "agent-acpx-codex",
     acpAgent: "codex",
-    desiredSkills: ["paperclip"],
+    desiredSkills: ["agentinx"],
   });
   return (
     <StoryFrame
@@ -823,7 +823,7 @@ function AcpxCustomSkillsStory() {
   return (
     <StoryFrame
       title="ACPX custom — Skills tab"
-      subtitle="Unsupported runtime sync. Desired skills are tracked in Paperclip only until a custom ACP command declares a skill integration contract."
+      subtitle="Unsupported runtime sync. Desired skills are tracked in agentinx only until a custom ACP command declares a skill integration contract."
     >
       <AcpxSkillsState agent={agent} snapshot={buildAcpxCustomSnapshot()} library={acpxSkillsCompanyLibrary} />
     </StoryFrame>

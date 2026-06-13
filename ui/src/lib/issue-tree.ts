@@ -1,4 +1,4 @@
-import type { Issue } from "@paperclipai/shared";
+import type { Issue } from "@agentinx/shared";
 
 export interface IssueTree {
   roots: Issue[];
